@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Post Text Extractor",
+  "version": "1.0",
+  "description": "Extracts post text from Reddit and stores it for processing.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.reddit.com/*",
+        "*://reddit.com/*",
+        "*://old.reddit.com/*",
+        "*://new.reddit.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Get Reddit Post Text",
+    "default_popup": "popup.html"
+  }
+}
